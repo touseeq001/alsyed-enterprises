@@ -25,6 +25,9 @@ export default function Footer() {
             </div>
 
             <p className="text-sm text-slate-500">© 2026 ALSYED ENTERPRISES. All rights reserved.</p>
+                        <p className="text-sm text-slate-500">CEO - SYED TOUSEEQ SHAH</p>
+
+
           </div>
         </div>
       </div>

@@ -59,36 +59,81 @@ export default function ServicesPage() {
           <p className="mt-6 text-lg text-slate-400">From solar installations to networking and security systems, ALSYED offers reliable delivery with transparent pricing and expert support.</p>
         </div>
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-2">
-          {loading && <p className="text-slate-400">Loading services...</p>}
-          {error && <p className="text-red-400">{error}</p>}
-          {!loading && services.map((service) => (
-            <article key={service._id} className="rounded-[2rem] border border-slate-800 bg-slate-900/80 p-8 shadow-2xl">
-              {service.image && (
-  <img
-    src={service.image}
-    alt={service.title}
-    className="mb-6 h-56 w-full rounded-3xl object-cover"
-  />
-)}
-              <div className="flex items-center justify-between">
-                <span className="rounded-full bg-sky-500/10 px-3 py-1 text-sm font-medium text-sky-300">{service.category}</span>
-                {service.pricing ? <span className="text-sm text-amber-400">{service.pricing}</span> : null}
-              </div>
-              <h2 className="mt-6 text-2xl font-semibold text-white">{service.title}</h2>
-              <p className="mt-4 text-slate-400">{service.description}</p>
-              <ul className="mt-6 space-y-2 text-sm text-slate-300">
-                {service.features.slice(0, 4).map((feature) => (
-                  <li key={feature} className="flex items-center gap-2"><span className="text-sky-400">•</span>{feature}</li>
-                ))}
-              </ul>
-              <div className="mt-8 flex gap-3">
-                <Link href="/contact" className="rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400">Request Service</Link>
-                <Link href="/profile" className="rounded-full border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-400">Track Request</Link>
-              </div>
-            </article>
-          ))}
+  <div className="mt-16">
+  {loading && <p className="text-slate-400">Loading services...</p>}
+  {error && <p className="text-red-400">{error}</p>}
+
+  {!loading &&
+    [...new Set(services.map((s) => s.category))].map((category) => (
+      <div key={category} className="mt-16">
+        <h2 className="text-center text-3xl font-semibold text-white">
+          {category}
+        </h2>
+        <div className="mx-auto mt-3 h-1 w-20 rounded-full bg-sky-400" />
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {services
+            .filter((service) => service.category === category)
+            .map((service) => (
+              <article
+                key={service._id}
+                className="rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6 shadow-xl"
+              >
+                {service.image && (
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="mb-6 h-56 w-full rounded-3xl object-cover"
+                  />
+                )}
+
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-sky-500/10 px-3 py-1 text-sm font-medium text-sky-300">
+                    {service.category}
+                  </span>
+                  {service.pricing ? (
+                    <span className="text-sm text-amber-400">
+                      {service.pricing}
+                    </span>
+                  ) : null}
+                </div>
+
+                <h2 className="mt-6 text-2xl font-semibold text-white">
+                  {service.title}
+                </h2>
+                <p className="mt-4 text-sm text-slate-400">
+                  {service.description}
+                </p>
+
+                <ul className="mt-6 space-y-2 text-sm text-slate-300">
+                  {service.features?.slice(0, 4).map((feature) => (
+                    <li key={feature} className="flex items-center gap-2">
+                      <span className="text-sky-400">•</span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-8 flex gap-3">
+                  <Link
+                    href="/contact"
+                    className="rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
+                  >
+                    Request Service
+                  </Link>
+                  <Link
+                    href="/profile"
+                    className="rounded-full border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-400"
+                  >
+                    Track Request
+                  </Link>
+                </div>
+              </article>
+            ))}
         </div>
+      </div>
+    ))}
+</div>
 
         <div className="mt-16 rounded-[2rem] border border-slate-800 bg-slate-900/80 p-8">
           <div className="flex items-center justify-between gap-4">
