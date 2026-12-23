@@ -29,8 +29,11 @@ export default function ServicesPage() {
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
 
   useEffect(() => {
+    const cat = new URLSearchParams(window.location.search).get("category");
+if (cat) setSelectedCategory(cat);
     const loadServices = async () => {
       try {
         const [servicesData, reviewsData] = await Promise.all([
@@ -64,7 +67,7 @@ export default function ServicesPage() {
   {error && <p className="text-red-400">{error}</p>}
 
   {!loading &&
-    [...new Set(services.map((s) => s.category))].map((category) => (
+    [...new Set(services.map((s) => s.category))].filter((category) => !selectedCategory || category === selectedCategory).map((category) => (
       <div key={category} className="mt-16">
         <h2 className="text-center text-3xl font-semibold text-white">
           {category}

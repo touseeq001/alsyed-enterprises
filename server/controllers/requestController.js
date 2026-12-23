@@ -64,3 +64,12 @@ exports.assignWorker = async (req, res) => {
     res.status(500).json({ success: false, message: 'Failed to assign worker', error: error.message });
   }
 };
+exports.deleteRequest = async (req, res) => {
+  try {
+    const request = await ServiceRequest.findByIdAndDelete(req.params.id);
+    if (!request) return res.status(404).json({ success: false, message: 'Request not found' });
+    res.json({ success: true, message: 'Request deleted' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Failed to delete request', error: error.message });
+  }
+};

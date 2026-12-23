@@ -350,6 +350,7 @@ const [servicesData, requestsData, workersData, reviewsData, customersData, cate
       }
       setWorkerForm({ name: "", phone: "", skills: "", location: "", availability: "Available" });
       setEditingWorkerId(null);
+
       await loadData(token);
       setMessage(editingWorkerId ? "Worker updated successfully." : "Worker created successfully.");
     } catch (error) {
@@ -378,6 +379,26 @@ const [servicesData, requestsData, workersData, reviewsData, customersData, cate
       setIsSaving(false);
     }
   };
+  const handleDeleteContact = async (id: string) => {
+  if ( ! token || !confirm("Delete this message?")) return;
+  try {
+    await apiFetch(`/api/contact/${id}`, { method: "DELETE" , headers:{ Authorization: `Bearer ${token}`}});
+    setContacts((prev) => prev.filter((c) => c._id !== id));
+    setMessage("Message deleted.");
+  } catch (error) {
+    setMessage(error instanceof Error ? error.message : "Delete failed.");
+  }
+};
+const handleDeleteRequest = async (id: string) => {
+  if (!token || !confirm("Delete this request?")) return;
+  try {
+    await apiFetch(`/api/requests/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+    await loadData(token);
+    setMessage("Request deleted.");
+  } catch (error) {
+    setMessage(error instanceof Error ? error.message : "Delete failed.");
+  }
+};
 
   const handleApproveReview = async (id: string) => {
     if (!token) return;
@@ -419,6 +440,7 @@ const [servicesData, requestsData, workersData, reviewsData, customersData, cate
           <div className="flex items-center gap-3">
             {authUser ? <span className="rounded-full border border-slate-700 px-4 py-2 text-sm text-slate-300">{authUser.name}</span> : null}
             <Link href="/" className="rounded-full border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200">Back to site</Link>
+       {token &&(     <button onClick={() => { localStorage.removeItem("alsyedToken"); localStorage.removeItem("alsyedUser"); window.location.reload(); }} className="rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white">Logout</button>)}
           </div>
         </div>
 
@@ -489,17 +511,22 @@ const [servicesData, requestsData, workersData, reviewsData, customersData, cate
       key={category._id}
       className="rounded-xl overflow-hidden border border-slate-700 bg-slate-950"
     >
-      <img
+{category.image &&(      <img
         src={category.image}
         alt={category.name}
         className="h-32 w-full object-cover"
-      />
-
-      <div className="p-3">
+      />)}
+    <div className="p-3">
         <h3 className="text-white font-semibold">
           {category.name}
         </h3>
       </div>
+        <div className="pb-3 flex flex-wrap justify-center gap-2">
+
+<button type="button" onClick={async () => { const name = prompt("Category name", category.name); if (!name) return; await apiFetch(`/api/categories/${category._id}`, { method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ name, slug: name.toLowerCase().replaceAll(" ", "-"), image: category.image || "" }) }); loadData(token); }} className=" rounded-full border border-slate-700 px-3 py-2 text-xs">Edit</button>
+<button type="button" onClick={() => handleDeleteCategory(category._id)} className="rounded-full border border-red-500/30 px-3 py-2 text-xs text-red-600">Delete</button>
+</div>
+      
     </div>
   ))}
 </div>
@@ -614,6 +641,15 @@ const [servicesData, requestsData, workersData, reviewsData, customersData, cate
                           </select>
                         </div>
                       </div>
+                      {(selectedRequest.status === "Completed" || selectedRequest.status === "Cancelled") && (
+  <button
+    type="button"
+    onClick={() => handleDeleteRequest(selectedRequest._id)}
+    className="mt-4 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-500"
+  >
+    Delete request
+  </button>
+)}
                     </>
                   ) : <p className="text-slate-400">Select a request to view full details.</p>}
                 </div>
@@ -722,6 +758,13 @@ const [servicesData, requestsData, workersData, reviewsData, customersData, cate
             <p className="mt-3 text-white">
               {contact.message}
             </p>
+            <button
+  type="button"
+  onClick={() => handleDeleteContact(contact._id)}
+  className="mt-4 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-500"
+>
+  Delete
+</button>
           </div>
         ))
       )}
