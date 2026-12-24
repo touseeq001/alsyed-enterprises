@@ -435,7 +435,7 @@ const handleDeleteRequest = async (id: string) => {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.35em] text-sky-400">Admin Dashboard</p>
-            <h1 className="mt-3 text-4xl font-semibold text-white">Professional business operations</h1>
+            <h1 className="mt-3 text-3xl leading-tight sm:text-4xl font-semibold text-white">Professional business operations</h1>
           </div>
           <div className="flex items-center gap-3">
             {authUser ? <span className="rounded-full border border-slate-700 px-4 py-2 text-sm text-slate-300">{authUser.name}</span> : null}
@@ -451,9 +451,9 @@ const handleDeleteRequest = async (id: string) => {
             <h2 className="text-2xl font-semibold text-white">Admin login</h2>
             <p className="mt-3 text-slate-400">Sign in with your admin credentials to access the operations dashboard.</p>
             <form onSubmit={handleAdminLogin} className="mt-8 grid gap-4 md:grid-cols-2">
-              <input value={adminLoginForm.email} onChange={(e) => setAdminLoginForm({ ...adminLoginForm, email: e.target.value })} placeholder="Admin email" type="email" className="rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" required />
-              <input value={adminLoginForm.password} onChange={(e) => setAdminLoginForm({ ...adminLoginForm, password: e.target.value })} placeholder="Password" type="password" className="rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" required />
-              <button type="submit" disabled={isSaving} className="rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 disabled:opacity-50 md:col-span-2">{isSaving ? "Signing in..." : "Login"}</button>
+              <input value={adminLoginForm.email} onChange={(e) => setAdminLoginForm({ ...adminLoginForm, email: e.target.value })} placeholder="Admin email" type="email" className="w-full min-w-0 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" required />
+              <input value={adminLoginForm.password} onChange={(e) => setAdminLoginForm({ ...adminLoginForm, password: e.target.value })} placeholder="Password" type="password" className="w-full min-w-0 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" required />
+              <button type="submit" disabled={isSaving} className="w-full rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 disabled:opacity-50 md:col-span-2">{isSaving ? "Signing in..." : "Login"}</button>
             </form>
           </div>
         ) : (
@@ -472,7 +472,7 @@ const handleDeleteRequest = async (id: string) => {
                     <p className="mt-3 text-3xl font-semibold text-white">{stat.value}</p>
                   </div>
                 ))}
-              </div>
+              </div> 
             )}
 
             {activeTab === 'services' && (

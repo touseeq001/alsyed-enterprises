@@ -120,13 +120,13 @@ if (cat) setSelectedCategory(cat);
                 <div className="mt-8 flex gap-3">
                   <Link
                     href="/contact"
-                    className="rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
+                    className="flex flex-1 items-center justify-center whitespace-nowrap rounded-full bg-sky-500 px-2 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
                   >
                     Request Service
                   </Link>
                   <Link
                     href="/profile"
-                    className="rounded-full border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-400"
+                    className="flex flex-1 items-center justify-center whitespace-nowrap rounded-full border border-slate-700 px-3 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-400"
                   >
                     Track Request
                   </Link>
