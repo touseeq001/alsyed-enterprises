@@ -61,14 +61,14 @@ export default function Services() {
             </div>
           )}
           {!loading && !error && services.map((service, index) => (
-            <article key={service._id || index}onClick={() => window.location.href = `/services?category=${encodeURIComponent(service.description?.toLowerCase().includes("solar") ? "Solar" : service.description?.toLowerCase().includes("network") ? "IT & Networking" : service.description?.toLowerCase().includes("surveillance") ? "CCTV Camera" : "IT & Networking")}`} className="rounded-[2rem] border border-white/10 bg-slate-900/80 p-8 shadow-2xl transition hover:-translate-y-1 hover:border-sky-400">
+            <article key={service._id || index}onClick={() => window.location.href = `/services?category=${encodeURIComponent(service.description?.toLowerCase().includes("solar") ? "Solar" : service.description?.toLowerCase().includes("network") ? "IT & Networking" : service.description?.toLowerCase().includes("surveillance") ? "CCTV Camera" : "Electrical")}`} className="rounded-[2rem] border border-white/10 bg-slate-900/80 p-8 shadow-2xl transition hover:-translate-y-1 hover:border-sky-400">
              {true && (
   <img
 src={service.image || (service.description?.toLowerCase().includes("solar") ? "/solar.JPG" : service.description?.toLowerCase().includes("network") ? "/networking.JPG" : service.description?.toLowerCase().includes("surveillance") ? "/cctv camera.JPG" : "/it.JPG")}    alt={service.title}
     className="h-40 w-full rounded-2xl object-cover"
   />
 )}
-<h3 className="mt-6 text-xl font-semibold text-white">{service.title || (service.description?.toLowerCase().includes("solar") ? "Solar" : service.description?.toLowerCase().includes("network") ? "Networking" : service.description?.toLowerCase().includes("surveillance") ? "CCTV Camera" : "IT & Networking")}</h3>              <p className="mt-4 text-sm leading-7 text-slate-300">{service.description}</p>
+<h3 className="mt-6 text-xl font-semibold text-white">{service.title || (service.description?.toLowerCase().includes("solar") ? "Solar" : service.description?.toLowerCase().includes("network") ? "Networking" : service.description?.toLowerCase().includes("surveillance") ? "CCTV Camera" : "Electrical")}</h3>              <p className="mt-4 text-sm leading-7 text-slate-300">{service.description}</p>
               <div className="mt-6 inline-flex rounded-full border border-slate-800 bg-slate-950/80 px-4 py-2 text-sm text-slate-300">
                 Trusted enterprise solution
               </div>

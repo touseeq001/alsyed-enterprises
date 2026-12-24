@@ -476,8 +476,8 @@ const handleDeleteRequest = async (id: string) => {
             )}
 
             {activeTab === 'services' && (
-              <div className="mt-10 grid gap-8 xl:grid-cols-[0.8fr_1.2fr]">
-                <div className="space-y-6">
+              <div className="mt-10 grid grid-cols-1 gap-8 xl:grid-cols-[0.8fr_1.2fr]">
+                <div className="min-w-0 space-y-6">
                   <form onSubmit={handleServiceSubmit} className="rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6 space-y-4">
                     <div className="flex items-center justify-between">
                       <h2 className="text-xl font-semibold text-white">{editingServiceId ? "Edit service" : "Create service"}</h2>
@@ -505,7 +505,7 @@ const handleDeleteRequest = async (id: string) => {
                     <input value={categoryForm.image} onChange={(e) => setCategoryForm((prev) => ({ ...prev, image: e.target.value }))} placeholder="Image URL" className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" />
                     <button type="submit" disabled={isSaving} className="w-full rounded-full bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-900 disabled:opacity-50">{isSaving ? "Saving..." : "Add category"}</button>
                     <div className="flex flex-wrap gap-2">
-  <div className="grid grid-cols-2 gap-4">
+  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
   {categories.map((category) => (
     <div
       key={category._id}
@@ -535,7 +535,7 @@ const handleDeleteRequest = async (id: string) => {
                   </form>
                 </div>
 
-                <div className="rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6">
+               <div className="min-w-0 rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-xl font-semibold text-white">Service catalog</h2>
                     <input value={serviceSearch} onChange={(e) => setServiceSearch(e.target.value)} placeholder="Search services" className="rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" />

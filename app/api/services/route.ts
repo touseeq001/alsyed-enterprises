@@ -18,8 +18,8 @@ const services = [
   },
   {
     id: 4,
-    name: "IT Support",
-    description: "Reliable IT services including managed support, cybersecurity, and system optimization.",
+    name: "Electrical",
+    description: "Professional electrical wiring, fault repair and installation services.",
   },
 ];
 

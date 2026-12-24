@@ -224,9 +224,11 @@ export default function ProfilePage() {
                   </select>
                   <input value={requestAddress} onChange={(e) => setRequestAddress(e.target.value)} placeholder="Site address" className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" required />
                   <input value={requestPhone} onChange={(e) => setRequestPhone(e.target.value)} placeholder="Phone number" className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" required />
+                  
                   <textarea value={requestDescription} onChange={(e) => setRequestDescription(e.target.value)} placeholder="Describe your requirements" className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" rows={4} required />
-                  <input value={requestDate} onChange={(e) => setRequestDate(e.target.value)} type="date" className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" />
-                  <button type="submit" disabled={loading} className="w-full rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:opacity-50">{loading ? 'Submitting...' : 'Submit request'}</button>
+                    <label className="block text-sm text-slate-300">Preferred date</label>
+<input value={requestDate} onChange={(e) => setRequestDate(e.target.value)} type="date" className="w-full min-w-0 max-w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white [color-scheme:dark]" />                
+  <button type="submit" disabled={loading} className="w-full rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:opacity-50">{loading ? 'Submitting...' : 'Submit request'}</button>
                 </form>
               </div>
             ) : null}
