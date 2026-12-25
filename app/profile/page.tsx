@@ -216,7 +216,7 @@ export default function ProfilePage() {
             </div>
 
             {auth.user ? (
-              <div className="rounded-[2rem] border border-slate-800 bg-slate-900/80 p-8">
+              <div className="rounded-[2rem] border border-slate-800 bg-slate-900/80 p-5 sm:p-8">
                 <h2 className="text-2xl font-semibold text-white">Submit a service request</h2>
                 <form onSubmit={handleCreateRequest} className="mt-6 space-y-4">
                   <select value={requestService} onChange={(e) => setRequestService(e.target.value)} className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white">
@@ -227,7 +227,7 @@ export default function ProfilePage() {
                   
                   <textarea value={requestDescription} onChange={(e) => setRequestDescription(e.target.value)} placeholder="Describe your requirements" className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" rows={4} required />
                     <label className="block text-sm text-slate-300">Preferred date</label>
-<input value={requestDate} onChange={(e) => setRequestDate(e.target.value)} type="date" className="w-full min-w-0 max-w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white [color-scheme:dark]" />                
+<input value={requestDate} onChange={(e) => setRequestDate(e.target.value)} type="date" className="w-full block appearance-none min-w-0 max-w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white [color-scheme:dark]" />                
   <button type="submit" disabled={loading} className="w-full rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:opacity-50">{loading ? 'Submitting...' : 'Submit request'}</button>
                 </form>
               </div>

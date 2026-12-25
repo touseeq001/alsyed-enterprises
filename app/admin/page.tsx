@@ -538,15 +538,15 @@ const handleDeleteRequest = async (id: string) => {
                <div className="min-w-0 rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-xl font-semibold text-white">Service catalog</h2>
-                    <input value={serviceSearch} onChange={(e) => setServiceSearch(e.target.value)} placeholder="Search services" className="rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" />
+                    <input value={serviceSearch} onChange={(e) => setServiceSearch(e.target.value)} placeholder="Search services" className="w-full min-w-0 sm:w-64 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" />
                   </div>
                   <div className="mt-6 overflow-x-auto">
                     <table className="min-w-full text-left text-sm">
                       <thead className="text-slate-400">
                         <tr>
                           <th className="pb-3">Service</th>
-                          <th className="pb-3">Category</th>
-                          <th className="pb-3">Pricing</th>
+                          <th className="hidden pb-3 sm:table-cell">Category</th>
+                          <th className="hidden pb-3 sm:table-cell">Pricing</th>
                           <th className="pb-3">Actions</th>
                         </tr>
                       </thead>
@@ -554,8 +554,8 @@ const handleDeleteRequest = async (id: string) => {
                         {isLoading ? (<tr><td colSpan={4} className="py-6 text-slate-400">Loading services...</td></tr>) : filteredServices.map((service) => (
                           <tr key={service._id} className="border-t border-slate-800 text-slate-300">
                             <td className="py-3 pr-3"><div className="font-semibold text-white">{service.title}</div><div className="text-xs text-slate-500">{service.description}</div></td>
-                            <td className="py-3 pr-3">{service.category}</td>
-                            <td className="py-3 pr-3">{service.pricing || "—"}</td>
+                            <td className="hidden py-3 pr-3 sm:table-cell">{service.category}</td>
+                            <td className="hidden py-3 pr-3 sm:table-cell">{service.pricing || "—"}</td>
                             <td className="py-3">
                               <div className="flex flex-wrap gap-2">
                                 <button onClick={() => handleEditService(service)} className="rounded-full border border-slate-700 px-3 py-2 text-xs">Edit</button>
@@ -572,13 +572,13 @@ const handleDeleteRequest = async (id: string) => {
             )}
 
             {activeTab === 'requests' && (
-              <div className="mt-10 grid gap-8 xl:grid-cols-[1.2fr_0.8fr]">
-                <div className="rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6">
+              <div className="mt-10 grid grid-cols-1 gap-8 xl:grid-cols-[1.2fr_0.8fr]">
+                <div className="min-w-0 rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-xl font-semibold text-white">Service requests</h2>
                     <div className="flex flex-wrap gap-3">
-                      <input value={requestSearch} onChange={(e) => setRequestSearch(e.target.value)} placeholder="Search requests" className="rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" />
-                      <select value={requestStatusFilter} onChange={(e) => setRequestStatusFilter(e.target.value)} className="rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white">
+                      <input value={requestSearch} onChange={(e) => setRequestSearch(e.target.value)} placeholder="Search requests" className="w-full min-w-0 sm:w-auto rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" />
+                      <select value={requestStatusFilter} onChange={(e) => setRequestStatusFilter(e.target.value)} className="w-full min-w-0 sm:w-auto rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white">
                         <option value="All">All statuses</option>
                         {['Pending','Accepted','Worker Assigned','In Progress','Completed','Cancelled'].map((status) => <option key={status} value={status}>{status}</option>)}
                       </select>
@@ -589,7 +589,7 @@ const handleDeleteRequest = async (id: string) => {
                       <thead className="text-slate-400">
                         <tr>
                           <th className="pb-3">Customer</th>
-                          <th className="pb-3">Service</th>
+                          <th className="hidden sm:table-cell pb-3">Service</th>
                           <th className="pb-3">Status</th>
                           <th className="pb-3">Action</th>
                         </tr>
@@ -598,7 +598,7 @@ const handleDeleteRequest = async (id: string) => {
                         {filteredRequests.map((request) => (
                           <tr key={request._id} className="border-t border-slate-800 text-slate-300">
                             <td className="py-3 pr-3"><div className="font-semibold text-white">{request.customer?.name || "Customer"}</div><div className="text-xs text-slate-500">{request.phone}</div></td>
-                            <td className="py-3 pr-3">{request.service}</td>
+                            <td className="hidden sm:table-cell py-3 pr-3">{request.service}</td>
                             <td className="py-3 pr-3"><span className="rounded-full bg-sky-500/10 px-3 py-1 text-xs uppercase tracking-[0.3em] text-sky-300">{request.status}</span></td>
                             <td className="py-3">
                               <button onClick={() => setSelectedRequestId(request._id)} className="rounded-full border border-slate-700 px-3 py-2 text-xs">Details</button>
@@ -610,7 +610,7 @@ const handleDeleteRequest = async (id: string) => {
                   </div>
                 </div>
 
-                <div className="rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6">
+                <div className="min-w-0 rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6">
                   {selectedRequest ? (
                     <>
                       <h2 className="text-xl font-semibold text-white">Request details</h2>
@@ -657,8 +657,8 @@ const handleDeleteRequest = async (id: string) => {
             )}
 
             {activeTab === 'workers' && (
-              <div className="mt-10 grid gap-8 xl:grid-cols-[0.8fr_1.2fr]">
-                <form onSubmit={handleWorkerSubmit} className="rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6 space-y-4">
+              <div className="mt-10 grid grid-cols-1 gap-8 xl:grid-cols-[0.8fr_1.2fr]">
+                <form onSubmit={handleWorkerSubmit} className="min-w-0 rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6 space-y-4">
                   <div className="flex items-center justify-between">
                     <h2 className="text-xl font-semibold text-white">{editingWorkerId ? "Edit worker" : "Add worker"}</h2>
                     {editingWorkerId ? <button type="button" onClick={() => { setEditingWorkerId(null); setWorkerForm({ name: "", phone: "", skills: "", location: "", availability: "Available" }); }} className="text-sm text-slate-400">Cancel</button> : null}
@@ -671,10 +671,10 @@ const handleDeleteRequest = async (id: string) => {
                   <button type="submit" disabled={isSaving} className="w-full rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 disabled:opacity-50">{isSaving ? "Saving..." : editingWorkerId ? "Update worker" : "Create worker"}</button>
                 </form>
 
-                <div className="rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6">
+                <div className=" min-w-0 rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-xl font-semibold text-white">Worker roster</h2>
-                    <input value={workerSearch} onChange={(e) => setWorkerSearch(e.target.value)} placeholder="Search workers" className="rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" />
+                    <input value={workerSearch} onChange={(e) => setWorkerSearch(e.target.value)} placeholder="Search workers" className=" w-full min-w-0 sm:w-64 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white" />
                   </div>
                   <div className="mt-6 space-y-3">
                     {filteredWorkers.map((worker) => {
@@ -704,11 +704,11 @@ const handleDeleteRequest = async (id: string) => {
             )}
 
             {activeTab === 'reviews' && (
-              <div className="mt-10 rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6">
+              <div className="mt-10 min-w-0 rounded-[2rem] border border-slate-800 bg-slate-900/80 p-6">
                 <h2 className="text-xl font-semibold text-white">Pending customer reviews</h2>
                 <div className="mt-6 space-y-4">
                   {reviews.map((review) => (
-                    <div key={review._id} className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+                    <div key={review._id} className="min-w-0 rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
                       <div className="flex items-center justify-between gap-3">
                         <div>
                           <p className="font-semibold text-white">{review.service}</p>

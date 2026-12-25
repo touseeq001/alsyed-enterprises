@@ -32,7 +32,7 @@ export default function Home() {
             href="#services"
             className="inline-flex items-center justify-center rounded-full bg-sky-500 px-7 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
           >
-            All Services
+            All Categories
           </a>
 
         </div>
