@@ -1,11 +1,11 @@
 export default function Footer() {
   return (
     <footer className="bg-slate-900 text-slate-300">
-      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
         <div className="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-2">
             <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
-              <span className="flex items-center whitespace-nowrap text-xl font-semibold text-white"><img src="/logo.webp" alt="logo" className="-mr-4 h-16 w-16 mix-blend-screen object-cover" />ALSYED ENTERPRISES</span>
+              <span className="flex items-center whitespace-nowrap text-xl font-semibold text-white"><img src="/logo.webp" alt="logo" className="-ml-3 -mr-4 h-16 w-16 mix-blend-screen object-cover" />ALSYED ENTERPRISES</span>
               <span className="inline-block rounded-full bg-white/6 px-3 py-1 text-xs font-medium text-sky-300">Full Services</span>
             </div>
             <p className="max-w-md text-sm text-slate-400">Solar installation, networking solutions, CCTV systems, and comprehensive IT services for modern enterprises.</p>
