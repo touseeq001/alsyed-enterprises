@@ -438,8 +438,8 @@ const handleDeleteRequest = async (id: string) => {
             <h1 className="mt-3 text-3xl leading-tight sm:text-4xl font-semibold text-white">Professional business operations</h1>
           </div>
           <div className="flex items-center gap-3">
-            {authUser ? <span className="rounded-full border border-slate-700 px-4 py-2 text-sm text-slate-300">{authUser.name}</span> : null}
-            <Link href="/" className="rounded-full border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200">Back to site</Link>
+            {authUser ? <span className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white">{authUser.name}</span> : null}
+            <Link href="/" className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white">Back to site</Link>
        {token &&(     <button onClick={() => { localStorage.removeItem("alsyedToken"); localStorage.removeItem("alsyedUser"); window.location.reload(); }} className="rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white">Logout</button>)}
           </div>
         </div>
