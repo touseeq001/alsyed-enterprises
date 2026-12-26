@@ -438,8 +438,8 @@ const handleDeleteRequest = async (id: string) => {
             <h1 className="mt-3 text-3xl leading-tight sm:text-4xl font-semibold text-white">Professional business operations</h1>
           </div>
           <div className="flex items-center gap-3">
-            {authUser ? <span className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white">{authUser.name}</span> : null}
-            <Link href="/" className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white">Back to site</Link>
+            {authUser ? <span className="rounded-full whitespace-nowrap text-center bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950">{authUser.name}</span> : null}
+            <Link href="/" className="rounded-full whitespace-nowrap text-center bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950">Back to site</Link>
        {token &&(     <button onClick={() => { localStorage.removeItem("alsyedToken"); localStorage.removeItem("alsyedUser"); window.location.reload(); }} className="rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white">Logout</button>)}
           </div>
         </div>
@@ -599,7 +599,7 @@ const handleDeleteRequest = async (id: string) => {
                           <tr key={request._id} className="border-t border-slate-800 text-slate-300">
                             <td className="py-3 pr-3 max-w-[110px] break-words"><div className="font-semibold text-white">{request.customer?.name || "Customer"}</div><div className="text-xs text-slate-500">{request.phone}</div></td>
                             <td className="hidden sm:table-cell py-3 pr-3">{request.service}</td>
-                            <td className="py-3 pr-3"><span className="whitespace-nowrap rounded-full bg-sky-500/10 px-2 py-1 text-[10px] uppercase tracking-normal text-sky-300">{request.status}</span></td>
+                            <td className="py-3 pr-3"><span className="inline-block leading-tight text-center rounded-full bg-sky-500/10 px-1 py-1 text-[10px] uppercase tracking-normal text-sky-300">{request.status}</span></td>
                             <td className="py-3">
                               <button onClick={() => setSelectedRequestId(request._id)} className="rounded-full border border-slate-700 px-2 py-2 text-xs">Details</button>
                             </td>
