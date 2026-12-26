@@ -1,9 +1,9 @@
 export default function Hero() {
   return (
     <section id="home" className="bg-slate-950 text-slate-100">
-      <div className="mx-auto flex max-w-7xl flex-col gap-16 px-6 py-20 lg:px-8 lg:gap-20">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 lg:gap-16 px-6 pt-4 pb-12 lg:py-20 lg:px-8 lg:gap-20">
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <div className="space-y-8">
+          <div className="space-y-5 lg:space-y-8">
             <div className="inline-flex items-center gap-3 rounded-full bg-sky-500/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.35em] text-sky-300">
               Trusted Solar, Networking & IT
             </div>
