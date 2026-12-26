@@ -597,11 +597,11 @@ const handleDeleteRequest = async (id: string) => {
                       <tbody>
                         {filteredRequests.map((request) => (
                           <tr key={request._id} className="border-t border-slate-800 text-slate-300">
-                            <td className="py-3 pr-3"><div className="font-semibold text-white">{request.customer?.name || "Customer"}</div><div className="text-xs text-slate-500">{request.phone}</div></td>
+                            <td className="py-3 pr-3 max-w-[110px] break-words"><div className="font-semibold text-white">{request.customer?.name || "Customer"}</div><div className="text-xs text-slate-500">{request.phone}</div></td>
                             <td className="hidden sm:table-cell py-3 pr-3">{request.service}</td>
-                            <td className="py-3 pr-3"><span className="rounded-full bg-sky-500/10 px-3 py-1 text-xs uppercase tracking-[0.3em] text-sky-300">{request.status}</span></td>
+                            <td className="py-3 pr-3"><span className="whitespace-nowrap rounded-full bg-sky-500/10 px-2 py-1 text-[10px] uppercase tracking-normal text-sky-300">{request.status}</span></td>
                             <td className="py-3">
-                              <button onClick={() => setSelectedRequestId(request._id)} className="rounded-full border border-slate-700 px-3 py-2 text-xs">Details</button>
+                              <button onClick={() => setSelectedRequestId(request._id)} className="rounded-full border border-slate-700 px-2 py-2 text-xs">Details</button>
                             </td>
                           </tr>
                         ))}
