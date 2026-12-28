@@ -9,7 +9,7 @@ export default function Navbar() {
   return (
     <nav className="relative flex items-center justify-center bg-black px-6 py-4 text-white">
       <Link href="/">
-        <img src="/logo.webp" alt="logo" className="h-30 w-30 rounded-full object-cover" />
+        <img src="/logo.webp" alt="logo" className="h-30 w-30 rounded-full object-cover" /> ALSYED ENTERPRISES
       </Link>
 
       <ul className="hidden lg:flex gap-8 text-lg font-medium">
