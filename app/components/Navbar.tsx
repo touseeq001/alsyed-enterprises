@@ -9,10 +9,10 @@ export default function Navbar() {
   return (
     <nav className="relative flex items-center justify-between bg-black px-4 py-4 text-white">
       <Link href="/">
-        <img src="/logo.webp" alt="logo" className="h-16 w-16 rounded-full object-cover" /> 
+        <img src="/logo.webp" alt="logo" className="h-20 w-20 rounded-full object-cover" /> 
       </Link><div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center whitespace-nowrap leading-tight">
-  <a href="tel:03468175535" className="text-sm font-bold">0346-8175535</a>
-  <a href="mailto:alsyedenterprises32@gmail.com" className="text-[11px] text-gray-300">alsyedenterprises32@gmail.com</a>
+  <a href="tel:03468175535" className="text-sm font-bold tracking-wide"><span className="text-yellow-400">☎</span> 0346-8175535</a>
+ <a href="mailto:alsyedenterprises32@gmail.com" className="mt-0.5 text-[11px] tracking-wide text-gray-300"><span className="text-yellow-400">✉</span> alsyedenterprises32@gmail.com</a>
 </div>
 
       <ul className="hidden lg:flex gap-8 text-lg font-medium">
@@ -23,9 +23,9 @@ export default function Navbar() {
       </ul>
 
      <button onClick={() => setOpen(!open)} className="absolute right-6 top-1/2 flex -translate-y-1/2 flex-col gap-1 lg:hidden">
-  <span className="block h-1.5 w-9 rounded bg-white"></span>
-  <span className="block h-1.5 w-9 rounded bg-white"></span>
-  <span className="block h-1.5 w-9 rounded bg-white"></span>
+  <span className="block h-[3px] w-8 rounded bg-white"></span>
+  <span className="block h-[3px] w-8 rounded bg-white"></span>
+  <span className="block h-[3px] w-8 rounded bg-white"></span>
 </button>
 
       {open && (
