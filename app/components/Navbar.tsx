@@ -7,9 +7,9 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="relative flex items-center justify-between bg-black px-6 py-4 text-white">
-      <Link href="/" className="flex items-center gap-3 font-bold tracking-[2px] whitespace-nowrap">
-        <img src="/logo.webp" alt="logo" className="h-14 w-14 rounded-full object-cover" />
+    <nav className="relative flex items-center justify-between bg-black px-6 py-6 text-white">
+      <Link href="/" className="flex items-center gap-0 text-lg font-bold tracking-[2px] whitespace-nowrap">
+        <img src="/logo.webp" alt="logo" className="h-16 w-16 rounded-full object-cover -mr-3" />
         ALSYED ENTERPRISES
       </Link>
 
