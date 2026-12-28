@@ -23,29 +23,7 @@ export default function Navbar() {
         <li><Link href="/contact" className="hover:text-gray-400">Contact</Link></li>
       </ul>
 
-     <button onClick={() => setOpen(!open)} className="absolute right-6 top-1/2 flex -translate-y-1/2 flex-col gap-1 lg:hidden">
-  {open ? (
-  <>
-    <span className="block h-[3px] w-8 translate-y-[4.5px] rotate-45 rounded bg-white"></span>
-    <span className="block h-[3px] w-8 -translate-y-[4.5px] -rotate-45 rounded bg-white"></span>
-  </>
-) : (
-  <>
-    <span className="block h-[3px] w-8 rounded bg-white"></span>
-    <span className="block h-[3px] w-8 rounded bg-white"></span>
-    <span className="block h-[3px] w-8 rounded bg-white"></span>
-  </>
-)}
-</button>
-
-      {open && (
-        <div className="absolute left-0 top-full flex w-full flex-col gap-4 bg-black px-6 py-4 lg:hidden">
-          <Link href="/" onClick={() => setOpen(false)}>Home</Link>
-          <Link href="/about" onClick={() => setOpen(false)}>About</Link>
-          <Link href="/services" onClick={() => setOpen(false)}>Services</Link>
-          <Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
-        </div>
-      )}
+    <a href="https://wa.me/923131290795" target="_blank" className="absolute right-6 top-1/2 -translate-y-1/2 rounded-full bg-green-500 px-4 py-2 text-sm font-semibold text-white lg:hidden">💬 WhatsApp</a>
     </nav>
 <div className="fixed bottom-0 left-0 z-50 flex w-full justify-around border-t border-white/10 bg-black py-3 text-white lg:hidden">
 <Link href="/" className="flex flex-col items-center text-xs"><span className="text-lg">🏠</span>Home</Link>
