@@ -7,11 +7,11 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="relative flex items-center justify-between bg-black px-4 py-4 text-white">
+    <nav className="relative flex items-center justify-between bg-black pl-1 pr-4 py-4 text-white">
       <Link href="/">
-        <img src="/logo.webp" alt="logo" className="h-20 w-20 rounded-full object-cover" /> 
+        <img src="/logo.webp" alt="logo" className="h-24 w-24 -my-6 rounded-full object-cover" /> 
       </Link><div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center whitespace-nowrap leading-tight">
-  <a href="tel:03468175535" className="text-sm font-bold tracking-wide"><span className="text-yellow-400">☎</span> 0346-8175535</a>
+  <a href="tel:0313-1290795" className="text-sm font-bold tracking-wide"><span className="text-yellow-400">☎</span> 0313-1290795</a>
  <a href="mailto:alsyedenterprises32@gmail.com" className="mt-0.5 text-[11px] tracking-wide text-gray-300"><span className="text-yellow-400">✉</span> alsyedenterprises32@gmail.com</a>
 </div>
 
