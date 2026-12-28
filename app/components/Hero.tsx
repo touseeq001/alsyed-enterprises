@@ -9,15 +9,6 @@ export default function Hero() {
             </div>
 
             <div className="space-y-6">
-             <div className="bg-black py-6 text-4xl md:text-6xl font-extrabold tracking-widest uppercase">
-                <h1 className="text-4xl md:text-6xl font-extrabold tracking-widest uppercase">
-                  <span className="text-yellow-400">ALSYED</span>
-                  <span className="text-white"> ENTERPRISES</span>
-                </h1>
-              </div>
-              <p className="text-gray-300 tracking-[3px] mt-2 uppercase text-sm">
-                Solar • Networking • IT Solutions
-              </p>
               <p className="max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
                 Sustainable solar solutions, secure networking, advanced CCTV systems, and reliable IT services for modern enterprises.
               </p>

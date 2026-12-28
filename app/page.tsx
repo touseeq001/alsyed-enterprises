@@ -11,7 +11,8 @@ export default function Home() {
       <Navbar />
       <section id="home" className="flex flex-col items-center justify-center text-center pt-4 pb-12 px-6">
         <h1 className="text-4xl md:text-7xl font-black tracking-[2px] md:tracking-[6px] uppercase text-white">
-          ALSYED ENTERPRISES
+          <span className="text-yellow-400">ALSYED</span>
+                  <span className="text-white"> ENTERPRISES</span>
         </h1>
 
         <p className="mt-6 text-lg text-gray-300 max-w-2xl">
