@@ -7,6 +7,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
+    <>
     <nav className="relative flex items-center justify-between bg-black pl-1 pr-4 py-4 text-white">
       <Link href="/">
         <img src="/logo.webp" alt="logo" className="h-24 w-24 -my-6 rounded-full object-cover" /> 
@@ -46,5 +47,12 @@ export default function Navbar() {
         </div>
       )}
     </nav>
+<div className="fixed bottom-0 left-0 z-50 flex w-full justify-around border-t border-white/10 bg-black py-3 text-white lg:hidden">
+<Link href="/" className="flex flex-col items-center text-xs"><span className="text-lg">🏠</span>Home</Link>
+<Link href="/services" className="flex flex-col items-center text-xs"><span className="text-lg">🔧</span>Services</Link>
+<Link href="/about" className="flex flex-col items-center text-xs"><span className="text-lg">👥</span>About</Link>
+<Link href="/contact" className="flex flex-col items-center text-xs"><span className="text-lg">📞</span>Contact</Link>
+</div>
+</>
   );
 }
