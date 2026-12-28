@@ -1,18 +1,37 @@
-import Link from 'next/link';
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <nav className="w-full bg-black text-white px-4 lg:px-8 py-4 lg:py-8 flex flex-col lg:flex-row items-start lg:items-center justify-center lg:justify-between gap-3 lg:gap-0 ">
-      <Link href="/" className="flex items-center gap-0 text-2xl lg:text-2xl font-bold tracking--[2px] text-center whitespace-nowrap lg:tracking-[4px]">
-       <img src="/logo.webp" alt="logo" className=" -ml-3 -mr-4 h-20 w-20 lg:h-25 lg:w-25 rounded-full object-cover" /> ALSYED ENTERPRISES
+    <nav className="relative flex items-center justify-between bg-black px-6 py-4 text-white">
+      <Link href="/" className="flex items-center gap-3 font-bold tracking-[2px] whitespace-nowrap">
+        <img src="/logo.webp" alt="logo" className="h-14 w-14 rounded-full object-cover" />
+        ALSYED ENTERPRISES
       </Link>
-      <ul className="flex self-center lg:self-auto flex-nowrap gap-6 lg:gap-8 text-base lg:text-lg font-medium whitespace-nowrap">
-        <li><Link href="/" className="hover:text-gray-12px">Home</Link></li>
-<li><Link href="/about" className="hover:text-gray-400">About</Link></li>
-<li><Link href="/services" className="hover:text-gray-400">Services</Link></li>
-<li><Link href="/contact" className="hover:text-gray-400">Contact</Link></li>
+
+      <ul className="hidden lg:flex gap-8 text-lg font-medium">
+        <li><Link href="/" className="hover:text-gray-400">Home</Link></li>
+        <li><Link href="/about" className="hover:text-gray-400">About</Link></li>
+        <li><Link href="/services" className="hover:text-gray-400">Services</Link></li>
+        <li><Link href="/contact" className="hover:text-gray-400">Contact</Link></li>
       </ul>
+
+      <button onClick={() => setOpen(!open)} className="text-3xl lg:hidden">
+        {open ? "✕" : "☰"}
+      </button>
+
+      {open && (
+        <div className="absolute left-0 top-full flex w-full flex-col gap-4 bg-black px-6 py-4 lg:hidden">
+          <Link href="/" onClick={() => setOpen(false)}>Home</Link>
+          <Link href="/about" onClick={() => setOpen(false)}>About</Link>
+          <Link href="/services" onClick={() => setOpen(false)}>Services</Link>
+          <Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
+        </div>
+      )}
     </nav>
   );
-
 }
