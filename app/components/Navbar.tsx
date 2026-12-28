@@ -20,9 +20,9 @@ export default function Navbar() {
       </ul>
 
      <button onClick={() => setOpen(!open)} className="absolute right-6 top-1/2 flex -translate-y-1/2 flex-col gap-1 lg:hidden">
-  <span className="block h-1.5 w-12 rounded bg-white"></span>
-  <span className="block h-1.5 w-12 rounded bg-white"></span>
-  <span className="block h-1.5 w-12 rounded bg-white"></span>
+  <span className="block h-1.5 w-9 rounded bg-white"></span>
+  <span className="block h-1.5 w-9 rounded bg-white"></span>
+  <span className="block h-1.5 w-9 rounded bg-white"></span>
 </button>
 
       {open && (
