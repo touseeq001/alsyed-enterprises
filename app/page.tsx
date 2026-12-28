@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <main className="bg-black text-white min-h-screen">
       <Navbar />
-      <section id="home" className="flex flex-col items-center justify-center text-center py-32 px-6">
+      <section id="home" className="flex flex-col items-center justify-center text-center pt-4 pb-12 px-6">
         <h1 className="text-4xl md:text-7xl font-black tracking-[2px] md:tracking-[6px] uppercase text-white">
           ALSYED ENTERPRISES
         </h1>

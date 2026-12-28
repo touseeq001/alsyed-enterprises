@@ -19,7 +19,7 @@ export default function Navbar() {
         <li><Link href="/contact" className="hover:text-gray-400">Contact</Link></li>
       </ul>
 
-      <button onClick={() => setOpen(!open)} className="absolute right-6 top-1/2 -translate-y-1/2 text-5xl lg:hidden">
+      <button onClick={() => setOpen(!open)} className="absolute right-6 top-1/2 -translate-y-1/2 text-7xl lg:hidden">
         {open ? "✕" : "☰"}
       </button>
 
