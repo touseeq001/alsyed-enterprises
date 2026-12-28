@@ -9,7 +9,7 @@ export default function Navbar() {
   return (
     <nav className="relative flex items-center justify-center bg-black px-6 py-4 text-white">
       <Link href="/">
-        <img src="/logo.webp" alt="logo" className="h-24 w-24 rounded-full object-cover" />
+        <img src="/logo.webp" alt="logo" className="h-30 w-30 rounded-full object-cover" />
       </Link>
 
       <ul className="hidden lg:flex gap-8 text-lg font-medium">
@@ -19,7 +19,7 @@ export default function Navbar() {
         <li><Link href="/contact" className="hover:text-gray-400">Contact</Link></li>
       </ul>
 
-      <button onClick={() => setOpen(!open)} className="absolute right-6 top-1/2 -translate-y-1/2 text-7xl lg:hidden">
+      <button onClick={() => setOpen(!open)} className="absolute right-6 top-1/2 -translate-y-1/2 text-10xl lg:hidden">
         {open ? "✕" : "☰"}
       </button>
 
