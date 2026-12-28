@@ -23,7 +23,7 @@ export default function Navbar() {
         <li><Link href="/contact" className="hover:text-gray-400">Contact</Link></li>
       </ul>
 
-    <a href="https://wa.me/923131290795" target="_blank" className="absolute right-6 top-1/2 -translate-y-1/2 rounded-full bg-green-500 px-4 py-2 text-sm font-semibold text-white lg:hidden">💬 WhatsApp</a>
+    <a href="https://wa.me/923131290795" target="_blank" className="absolute right-6 top-1/2 -translate-y-1/2 rounded-full bg-green-500 px-3 py-2 text-sm font-semibold text-white lg:hidden">💬</a>
     </nav>
 <div className="fixed bottom-0 left-0 z-50 flex w-full justify-around border-t border-white/10 bg-black py-3 text-white lg:hidden">
 <Link href="/" className="flex flex-col items-center text-xs"><span className="text-lg">🏠</span>Home</Link>
