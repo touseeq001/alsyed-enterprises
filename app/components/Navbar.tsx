@@ -7,9 +7,9 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="relative flex items-center justify-between bg-black px-6 py-6 text-white">
-      <Link href="/" className="flex items-center gap-0 text-lg font-bold tracking-[2px] whitespace-nowrap">
-        <img src="/logo.webp" alt="logo" className="h-16 w-16 rounded-full object-cover -mr-3" />
+    <nav className="relative flex items-center justify-between bg-black px-4 py-6 text-white">
+      <Link href="/" className="flex items-center gap-0 text-xl font-bold tracking-[1px] whitespace-nowrap">
+        <img src="/logo.webp" alt="logo" className="h-20 w-20 rounded-full object-cover -mr-3" />
         ALSYED ENTERPRISES
       </Link>
 
@@ -20,7 +20,7 @@ export default function Navbar() {
         <li><Link href="/contact" className="hover:text-gray-400">Contact</Link></li>
       </ul>
 
-      <button onClick={() => setOpen(!open)} className="text-3xl lg:hidden">
+      <button onClick={() => setOpen(!open)} className="text-4xl lg:hidden">
         {open ? "✕" : "☰"}
       </button>
 
