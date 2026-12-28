@@ -9,8 +9,8 @@ export default function Hero() {
             </div>
 
             <div className="space-y-6">
-              <div className="bg-black p-6">
-                <h1 className="text-4xl md:text-6xl font-extrabold tracking-widest uppercase">
+              <div className="bg-black p-6 text-center">
+                <h1 className="text-5xl md:text-7xl font-extrabold tracking-widest uppercase">
                   <span className="text-yellow-400">ALSYED</span>
                   <span className="text-white"> ENTERPRISES</span>
                 </h1>
