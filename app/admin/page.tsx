@@ -59,6 +59,7 @@ export default function AdminPage() {
   const [requests, setRequests] = useState<RequestItem[]>([]);
   const [workers, setWorkers] = useState<WorkerItem[]>([]);
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
+  const [approvedReviews, setApprovedReviews] = useState<ReviewItem[]>([]);
   const [customers, setCustomers] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
   const [contacts, setContacts] = useState<any[]>([]);
@@ -95,7 +96,7 @@ export default function AdminPage() {
 
     setIsLoading(true);
     try {
-const [servicesData, requestsData, workersData, reviewsData, customersData, categoriesData, analyticsData, contactsData] = await Promise.all([        apiFetch("/api/services"),
+const [servicesData, requestsData, workersData, reviewsData, customersData, categoriesData, analyticsData, contactsData, approvedReviewsData] = await Promise.all([        apiFetch("/api/services"),
         apiFetch("/api/requests", { headers: { Authorization: `Bearer ${storedToken}` } }),
         apiFetch("/api/workers", { headers: { Authorization: `Bearer ${storedToken}` } }),
         apiFetch("/api/reviews/pending", { headers: { Authorization: `Bearer ${storedToken}` } }),
@@ -103,12 +104,14 @@ const [servicesData, requestsData, workersData, reviewsData, customersData, cate
         apiFetch("/api/categories"),
         apiFetch("/api/analytics", { headers: { Authorization: `Bearer ${storedToken}` } }),
         apiFetch("/api/contact", { headers: { Authorization: `Bearer ${storedToken}` } }),
+        apiFetch("/api/reviews"),
       ]);
 
       setServices(servicesData.services || []);
       setRequests(requestsData.requests || []);
       setWorkers(workersData.workers || []);
       setReviews(reviewsData.reviews || []);
+      setApprovedReviews(approvedReviewsData.reviews || []);
       setCustomers(customersData.customers || []);
       setCategories(categoriesData.categories || []);
       setAnalytics(analyticsData.analytics || {});
@@ -724,6 +727,13 @@ const handleDeleteRequest = async (id: string) => {
                     </div>
                   ))}
                 </div>
+                <h3 className="mt-8 text-xl font-semibold text-white">Approved reviews</h3>
+                {approvedReviews.map((review) => (
+                  <div key={review._id} className="mt-4 rounded-2xl border border-slate-800 p-4">
+                    <p className="text-white">{review.comment}</p>
+                    <button onClick={() => handleDeleteReview(review._id)} className="mt-3 rounded-full bg-red-600 px-4 py-2 text-white">Delete</button>
+                    </div>
+                ))}
               </div>
             )}
             {activeTab === 'contacts' && (
