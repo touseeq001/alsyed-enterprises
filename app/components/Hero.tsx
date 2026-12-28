@@ -4,12 +4,12 @@ export default function Hero() {
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 pt-2 pb-12 lg:px-8">
         <div className="grid items-center gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div className="space-y-5 lg:space-y-8">
-            <div className="inline-flex items-center gap-3 rounded-full bg-sky-500/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.35em] text-sky-300">
+            <div className="flex w-full items-center justify-center gap-3 rounded-full bg-sky-500/10 px-4 py-2 text-center text-sm font-semibold uppercase tracking-[0.35em] text-sky-300">
               Trusted Solar, Networking & IT
             </div>
 
             <div className="space-y-6">
-              <div className="bg-black p-6">
+             <div className="bg-black py-6 text-4xl md:text-6xl font-extrabold tracking-widest uppercase">
                 <h1 className="text-4xl md:text-6xl font-extrabold tracking-widest uppercase">
                   <span className="text-yellow-400">ALSYED</span>
                   <span className="text-white"> ENTERPRISES</span>
