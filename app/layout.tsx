@@ -10,6 +10,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "ALSYED ENTERPRISES | Solar, CCTV, Networking & Electric Work in Karachi",
   description: "15 years experience. Solar installation up to 150KW, CCTV, networking and electric work for homes, offices, shops and factories in Karachi and all over Pakistan. Open 10am to 10pm.",
+  verification: { google: "uH66yRnNHGl0uCxCGUvjJzDNxJXE4kQn6qzcZTjtvh0" },
 };
 
 export default function RootLayout({
