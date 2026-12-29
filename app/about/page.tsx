@@ -3,9 +3,8 @@ import Footer from "@/app/components/Footer";
 import Navbar from "@/app/components/Navbar";
 
 export const metadata = {
-  title: "About ALSYED ENTERPRISES",
-  description:
-    "Learn more about ALSYED Enterprises and our integrated solar, networking, CCTV, and IT service offerings.",
+ title: "About Us | ALSYED ENTERPRISES Karachi",
+ description: "15 years experience in solar, CCTV, networking and electric work. Team based in Karachi, working all over Pakistan for homes, offices, shops and factories.",
 };
 
 export default function AboutPage() {

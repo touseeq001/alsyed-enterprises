@@ -1,7 +1,12 @@
 import Footer from '@/app/components/Footer';
 import Navbar from '@/app/components/Navbar';
 
+ export const metadata = {
+  title: "Categories",
+  robots: { index: false, follow: false },
+};
 async function getCategories() {
+ 
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/categories`, { cache: 'no-store' });
   return res.json();
 }

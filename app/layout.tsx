@@ -8,8 +8,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "ALSYED ENTERPRISES - Solar, Networking, CCTV & IT Services",
-  description: "ALSYED Enterprises provides comprehensive business solutions including solar installation, networking solutions, CCTV systems, and IT services for modern enterprises.",
+  title: "ALSYED ENTERPRISES | Solar, CCTV, Networking & Electric Work in Karachi",
+  description: "15 years experience. Solar installation up to 150KW, CCTV, networking and electric work for homes, offices, shops and factories in Karachi and all over Pakistan. Open 10am to 10pm.",
 };
 
 export default function RootLayout({
